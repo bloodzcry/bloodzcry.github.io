@@ -2,12 +2,15 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; img-src data:; style-src 'sha256-r/Eom6ddpy4f3nVaMB0OC9ZZWim7AlW4y6Vcucwli40='; script-src 'sha256-ejR/OP8S3TkdPtXD0knU7fTD/BKrZHWNOa9MErxEyWw='; require-trusted-types-for 'script'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#13100f">
 <meta name="description" content="bloodz — крутой сигма. Немного обо мне, галерея и ссылки на мои соцсети.">
 <title>bloodz — крутой сигма</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23ff781f'/%3E%3Cpath d='M10 5v13a6 6 0 1 0 6-6q-6 0-6 6' fill='none' stroke='%2313100f' stroke-width='4'/%3E%3C/svg%3E">
 <style>
+.symbols{position:absolute;width:0;height:0}
 :root{color-scheme:dark;--sun:#ff812e;--ink:#fff8ef;--gap:14px;--shown:4;--line:rgba(255,217,186,.14)}
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);font:1rem/1.35 Arial,Helvetica,sans-serif;background:#100f0f;isolation:isolate;min-height:100vh}
@@ -135,7 +138,7 @@ button:active,a:active{transform:scale(.97)}
 </head>
 <body>
 <div class="dots"></div><div class="noise"></div>
-<svg aria-hidden="true" style="position:absolute;width:0;height:0">
+<svg aria-hidden="true" class="symbols">
  <defs>
   <symbol id="spark" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M5 5l14 14m0-14L5 19"/></symbol>
   <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
@@ -247,7 +250,7 @@ function layout(){
  for(let i=0;i<items.length;i+=shown){
   starts.push(buttons[Math.min(i,items.length-shown)].offsetLeft-buttons[0].offsetLeft);
  }
- steps.innerHTML='<i></i>'.repeat(starts.length);
+ steps.replaceChildren(...starts.map(()=>document.createElement('i')));
  sync();
 }
 function page(dir){
